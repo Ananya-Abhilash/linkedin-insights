@@ -1,0 +1,10 @@
+from pymongo import MongoClient
+from app.core.config import settings
+
+client = MongoClient(settings.MONGODB_URI)
+db = client[settings.MONGODB_DB]
+
+
+def get_database():
+    return db
+

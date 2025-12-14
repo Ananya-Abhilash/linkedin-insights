@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pymongo
+pydantic
+python-dotenv
+redis
+requests
+beautifulsoup4
+pytest
+httpx
