@@ -9,10 +9,6 @@ from app.services.post_service import (
 
 router = APIRouter()
 
-
-# ---------------------------------
-# Get Posts of a Page
-# ---------------------------------
 @router.get("/page/{page_id}")
 def fetch_posts_by_page(
     page_id: str,
@@ -20,9 +16,7 @@ def fetch_posts_by_page(
     limit: int = Query(10, ge=1, le=50, description="Posts per page"),
     db=Depends(get_database)
 ):
-    """
-    Get posts of a LinkedIn Page with pagination.
-    """
+
     posts = get_posts_by_page_id(
         page_id=page_id,
         db=db,
@@ -39,9 +33,6 @@ def fetch_posts_by_page(
     }
 
 
-# ---------------------------------
-# Get Comments of a Post
-# ---------------------------------
 @router.get("/{post_id}/comments")
 def fetch_post_comments(
     post_id: str,
@@ -49,9 +40,7 @@ def fetch_post_comments(
     limit: int = Query(10, ge=1, le=50, description="Comments per page"),
     db=Depends(get_database)
 ):
-    """
-    Get comments of a post with pagination.
-    """
+
     comments = get_comments_by_post_id(
         post_id=post_id,
         db=db,

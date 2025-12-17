@@ -5,17 +5,9 @@ from app.utils.pagination import get_pagination_params
 
 
 def _serialize_mongo_doc(doc: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Convert MongoDB ObjectId to string for JSON responses.
-    """
     if "_id" in doc:
         doc["_id"] = str(doc["_id"])
     return doc
-
-
-# ---------------------------------
-# Posts
-# ---------------------------------
 
 def get_posts_by_page_id(
     page_id: str,
@@ -43,11 +35,6 @@ def get_posts_by_page_id(
 
     set_cache(cache_key, posts)
     return posts
-
-
-# ---------------------------------
-# Comments
-# ---------------------------------
 
 def get_comments_by_post_id(
     post_id: str,

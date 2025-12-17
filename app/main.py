@@ -10,7 +10,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Register routers
 app.include_router(pages_router, prefix="/api/v1/pages", tags=["Pages"])
 app.include_router(posts_router, prefix="/api/v1/posts", tags=["Posts"])
 

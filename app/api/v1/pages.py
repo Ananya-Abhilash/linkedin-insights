@@ -11,19 +11,11 @@ from app.services.page_service import (
 
 router = APIRouter()
 
-
-# ---------------------------------
-# Get Page by Page ID
-# ---------------------------------
 @router.get("/{page_id}")
 def fetch_page(
     page_id: str,
     db=Depends(get_database)
 ):
-    """
-    Fetch LinkedIn Page details.
-    DB-first, scrape on miss.
-    """
     page = get_page_by_page_id(page_id, db)
     if not page:
         raise HTTPException(
@@ -32,10 +24,6 @@ def fetch_page(
         )
     return page
 
-
-# ---------------------------------
-# Search Pages with Filters
-# ---------------------------------
 @router.get("/")
 def filter_pages(
     name: Optional[str] = Query(None, description="Search by page name"),
@@ -46,10 +34,7 @@ def filter_pages(
     limit: int = Query(10, ge=1, le=100),
     db=Depends(get_database)
 ):
-    """
-    Filter pages using name, industry and follower range.
-    Supports pagination.
-    """
+
     pages = search_pages(
         db=db,
         name=name,
@@ -67,19 +52,12 @@ def filter_pages(
         "data": pages
     }
 
-
-# ---------------------------------
-# Get Page Posts
-# ---------------------------------
 @router.get("/{page_id}/posts")
 def fetch_page_posts(
     page_id: str,
     limit: int = Query(15, ge=1, le=50),
     db=Depends(get_database)
 ):
-    """
-    Get recent posts of a LinkedIn Page.
-    """
     posts = get_page_posts(
         page_id=page_id,
         db=db,
@@ -92,10 +70,6 @@ def fetch_page_posts(
         "posts": posts
     }
 
-
-# ---------------------------------
-# Get Page Employees
-# ---------------------------------
 @router.get("/{page_id}/employees")
 def fetch_page_employees(
     page_id: str,
@@ -103,9 +77,7 @@ def fetch_page_employees(
     limit: int = Query(10, ge=1, le=50),
     db=Depends(get_database)
 ):
-    """
-    Get people working at the page.
-    """
+
     employees = get_page_employees(
         page_id=page_id,
         db=db,

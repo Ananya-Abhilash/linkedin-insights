@@ -3,7 +3,8 @@ from typing import Optional, List, Dict, Any
 
 from app.core.cache import get_cache, set_cache
 from app.core.database import get_database
-from app.services.scraper_service import scrape_page_data
+from app.services.scraper_service import scrape_page_data, scrape_page_posts, scrape_page_employees
+from app.services.ai_service import generate_page_summary
 
 
 # -------------------------------
@@ -44,24 +45,41 @@ def get_page_by_page_id(page_id: str, db):
         set_cache(cache_key, page)
         return page
 
-    # 3. Scrape if not found
+    # 3. Scrape if not found (Core Page Data)
     scraped_page = scrape_page_data(page_id)
     if not scraped_page:
         return None
 
-    # 4. Add metadata
+    # 4. Scrape related entities (Posts & Employees)
+    # Note: In a production system, these might be background tasks
+    posts = scrape_page_posts(page_id)
+    employees = scrape_page_employees(page_id)
+
+    # 5. Generate AI Summary
+    ai_summary = generate_page_summary(scraped_page)
+    scraped_page["ai_summary"] = ai_summary
+
+    # 6. Store in DB
+    # Store Page
     scraped_page["created_at"] = datetime.utcnow()
     scraped_page["updated_at"] = datetime.utcnow()
-
-    # 5. Store in DB
     result = db.pages.insert_one(scraped_page)
     scraped_page["_id"] = str(result.inserted_id)
 
-    # 6. Cache result
+    # Store Posts
+    if posts:
+        for post in posts:
+            post["posted_at"] = post["posted_at"] # Ensure datetime
+        db.posts.insert_many(posts)
+
+    # Store Employees
+    if employees:
+        db.employees.insert_many(employees)
+
+    # 7. Cache result
     set_cache(cache_key, scraped_page)
 
     return scraped_page
-
 
 def search_pages(
     db,

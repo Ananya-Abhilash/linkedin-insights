@@ -1,9 +1,4 @@
 def create_indexes(db):
-    """
-    Create MongoDB indexes for performance.
-    Should be called once at app startup.
-    """
-
     # Pages
     db.pages.create_index("linkedin_page_id", unique=True)
     db.pages.create_index("name")

@@ -11,23 +11,41 @@
         "url": {
           "raw": "http://127.0.0.1:8000/health",
           "protocol": "http",
-          "host": ["127", "0", "0", "1"],
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
           "port": "8000",
-          "path": ["health"]
+          "path": [
+            "health"
+          ]
         }
       }
     },
     {
-      "name": "Get Page by Page ID",
+      "name": "Get Page Details (Scrape/AI)",
       "request": {
         "method": "GET",
         "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/pages/deepsolv",
+          "raw": "http://127.0.0.1:8000/api/v1/pages/openai",
           "protocol": "http",
-          "host": ["127", "0", "0", "1"],
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
           "port": "8000",
-          "path": ["api", "v1", "pages", "deepsolv"]
-        }
+          "path": [
+            "api",
+            "v1",
+            "pages",
+            "openai"
+          ]
+        },
+        "description": "Fetches page details. If not in DB, scrapes LinkedIn (or uses Mock fallback). Triggers AI Summary."
       }
     },
     {
@@ -35,14 +53,53 @@
       "request": {
         "method": "GET",
         "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/pages?followers_min=20000&followers_max=40000",
+          "raw": "http://127.0.0.1:8000/api/v1/pages?followers_min=1000",
           "protocol": "http",
-          "host": ["127", "0", "0", "1"],
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
           "port": "8000",
-          "path": ["api", "v1", "pages"],
+          "path": [
+            "api",
+            "v1",
+            "pages"
+          ],
           "query": [
-            { "key": "followers_min", "value": "20000" },
-            { "key": "followers_max", "value": "40000" }
+            {
+              "key": "followers_min",
+              "value": "1000"
+            },
+            {
+              "key": "industry",
+              "value": "Technology"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Page Employees",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/pages/openai/employees",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "pages",
+            "openai",
+            "employees"
           ]
         }
       }
@@ -52,24 +109,22 @@
       "request": {
         "method": "GET",
         "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/posts/page/deepsolv",
+          "raw": "http://127.0.0.1:8000/api/v1/pages/openai/posts",
           "protocol": "http",
-          "host": ["127", "0", "0", "1"],
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
           "port": "8000",
-          "path": ["api", "v1", "posts", "page", "deepsolv"]
-        }
-      }
-    },
-    {
-      "name": "Get Post Comments",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "http://127.0.0.1:8000/api/v1/posts/post123/comments",
-          "protocol": "http",
-          "host": ["127", "0", "0", "1"],
-          "port": "8000",
-          "path": ["api", "v1", "posts", "post123", "comments"]
+          "path": [
+            "api",
+            "v1",
+            "pages",
+            "openai",
+            "posts"
+          ]
         }
       }
     }
